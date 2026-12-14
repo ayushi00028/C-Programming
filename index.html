@@ -61,66 +61,71 @@
     </div>
 </body>
 </html>
+
+
 <script>
 
-    let filenames = ["./program1.c", "programs/program2.c", "programs/program3.c", "programs/program4.c", "programs/program5.c", "programs/program6.c", "programs/program7.c", "programs/program8.c", "programs/program9.c", "programs/program10.c","programs/program11.c","programs/program12.c","programs/program13.c","programs/program14.c","programs/program15.c","programs/program16.c","programs/program17.c","programs/program18.c","programs/program19.c","programs/program20.c"];
+    // Correct file paths according to your actual folder
+    let filenames = [];
 
-    let quesNames = ["Write a program to print student name and three subject marks from user and print it's name, total of marks, percentage and division using else if ladder", 
+    for (let i = 1; i <= 20; i++) {
+        filenames.push(`Programs/Program ${i}.c`);
+    }
 
-    "Write a program to input a number from user and check number is one, two or three digit using else if ladder",
-
-    "Write a program to input television price from user and calculate net television amount: If television is Colored & 24” discount = 10% or 32” discount = 15%. If television is B & W & 21” discount = 12%.",
-
-    "Write a program to input a number from user and print number is palindrome or not using while loop ",
-
-    "Write a program to input a number from user and check number is prime of not using while loop.",
-
-    "Write a program to input a limit from user and print all Armstrong numbers between limit. ",
-
-    "Write a program to print Diamond Pattern",
-
-    "Write a program to input a number from user and print its binary number.",
-
-    "Write a program to input 10 array elements from user and find first and second maximum numbers. ",
-
-    "Write a program to input 10 elements from user and search an element that is given by user and print it.",
-
-    "Write a program to input 10 elements from user and search an element that is given by user and print it.",
-
-    "Write a program to input 10 elements from user and sort it in ascending order and print it using Selection Sort & bubble sort. (Choose sorting option from user)",
-
-    "Write a program to input 10 unique elements from user and print all prime elements available in array. Validate, if any repeated element from user it’s not accepted by array.",
-
-    "Write a program to input a number from user and print it into the following series. (Input – 124, Output: 1, 12, 124, 2, 24, 4)",
-
-    "Write a program to declare two 3X3 matrix and input dimensions by user and then check it, if dimensions are correct then multiply it else print error message. ",
-
-    "Write a program to input 3X3 matrix from user and print sum of all rows elements. ",
-
-    "Write a program to input 3X3 matrix from user and print sum of all column element. ",
-
-    "Write a program to  input a String from user and print it in the following pattern. (Example: Input Data – DOG, Output – D, DO, DOG, O, OG, G).",
-
-    "Write a program to input a limit from user and print the following series. ( 1, 8 , 72, 46, 521… n).",
-
-    "Write a program to input a limit from user and print Fibonacci Series."];
+    // Keep your existing quesNames array here
+    let quesNames = [
+        "Write a program to print student name and three subject marks from user and print its name, total marks, percentage and division using else if ladder.",
+        "Write a program to input a number from user and check whether it is one, two or three digit using else if ladder.",
+        "Write a program to input television price from user and calculate net television amount based on discount.",
+        "Write a program to input a number from user and check whether it is palindrome or not using while loop.",
+        "Write a program to input a number from user and check whether it is prime or not using while loop.",
+        "Write a program to input a limit from user and print all Armstrong numbers between limit.",
+        "Write a program to print Diamond Pattern.",
+        "Write a program to input a number from user and print its binary number.",
+        "Write a program to input 10 array elements and find first and second maximum numbers.",
+        "Write a program to input 10 elements and search an element given by user.",
+        "Write a program to input 10 elements and search an element given by user.",
+        "Write a program to input 10 elements and sort them in ascending order using Selection Sort and Bubble Sort.",
+        "Write a program to input 10 unique elements and print all prime elements available in array.",
+        "Write a program to input a number and print it in the following series.",
+        "Write a program to declare two 3X3 matrices and multiply them.",
+        "Write a program to input a 3X3 matrix and print sum of all row elements.",
+        "Write a program to input a 3X3 matrix and print sum of all column elements.",
+        "Write a program to input a string and print it in the given pattern.",
+        "Write a program to input a limit and print the given series.",
+        "Write a program to input a limit and print Fibonacci Series."
+    ];
 
     function loadFile(filename, question) {
-    fetch(filename)
-    .then(response => {
-        if (!response.ok)
-            throw new Error("Cannot load file");
-        return response.text();
-    })
-    .then(data => {
-        document.getElementById("question").textContent = question;
-        document.getElementById("output").textContent = data;
-    })
-    .catch(error => {
-        document.getElementById("output").textContent =
-            error.message;
-    });
 
-}
+        fetch(filename)
+
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("File not found: " + filename);
+            }
+
+            return response.text();
+        })
+
+        .then(data => {
+
+            // Display question
+            document.getElementById("question").textContent = question;
+
+            // Display C program
+            document.getElementById("output").textContent = data;
+
+        })
+
+        .catch(error => {
+
+            document.getElementById("question").textContent = question;
+
+            document.getElementById("output").textContent = error.message;
+
+        });
+
+    }
 
 </script>
